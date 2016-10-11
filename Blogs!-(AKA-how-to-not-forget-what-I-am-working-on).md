@@ -1,3 +1,7 @@
+# 10/10/2016
+## Integrated new WebHooks system into Visual Studio designer
+This works for the most part now!  The updates from the server application in `SocketTestApp` correctly propagate to the Visual Studio designer.  Right now a refresh of the `DataGridView`updates this correctly.  There was not much standing in the way of this to happen, but fixing the bugs along the way and dealing with issues that came up took a little while.
+
 # 10/9/2016
 ## Fixed the Infinite Loop Propagation Issue (but also brought up another problem)
 As outlined in #57, there is an issue where high latency or high throughput connections will result in a loop of requests going from the client to the server and back again causing old values to potentially pop back up and overwrite new ones.  This is caused by the fact that the Event Propagation system was called in the `SetProperty` Method of `ViewModelBase`; this is a very low-level area of the class, therefore the high level network system could not see whether these propagations were caused by a network request, or a change coming somewhere else in the client.  By moving this propagation to the `RobotViewModelBase`, the `IHierarchialAccessRoot` methods can determine whether to propagate or not, therefore the `RequestDelegator` and the rest of the WebFramework.
