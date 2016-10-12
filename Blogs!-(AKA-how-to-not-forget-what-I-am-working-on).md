@@ -1,3 +1,11 @@
+# 10/11/2016
+## Lots of Various Fixes
+See the Commit log/issue log for more details, but mainly:
+* `PIDControllerSRXViewModel` now correctly updates the IO Service
+* Expression Evaluator is now `async` capable
+* Various `PropertyChanged` Bug fixes
+* Various WebFramework fixes
+
 # 10/10/2016
 ## Integrated new WebHooks system into Visual Studio designer
 This works for the most part now!  The updates from the server application in `SocketTestApp` correctly propagate to the Visual Studio designer.  Right now a refresh of the `DataGridView`updates this correctly.  There was not much standing in the way of this to happen, but fixing the bugs along the way and dealing with issues that came up took a little while.
