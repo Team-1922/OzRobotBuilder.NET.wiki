@@ -1,3 +1,9 @@
+# 10/17/2016
+## Began work on RobotSideApp
+This started by creating a blank "SampleRobot" project using the WPILib visual studio plugin.  Added a basic `RobotViewModelBase`-derived class which does not automatically start the `IHierarchialAccessRoot` loop.  I also started making the `IOService` for the real robot and encountered some snags along the way.  This is only because I based the `IRobotIOService` on the view-model instead of looking back to the WPILib documentation.  Some values don't have `get` access and some values only have `set` access in a function which takes two values as an argument.  This abstraction is dealt with by the view-model.
+
+The tricky thing I came across with the `CANTalonIOService` was how the PID configs are setup.  on the `WPILib.CANTalon` class, there is an enabled PID profile, then the P,I,D,etc. values in the class itself, therefore, the only way to access the other P,I,D,etc. values of the other config is to swap them.  This is not desirable and thus I will be removing the ability to swap between PID configs until a later date.  However, this has not been started yet.
+
 # 10/11/2016
 ## Lots of Various Fixes
 See the Commit log/issue log for more details, but mainly:
