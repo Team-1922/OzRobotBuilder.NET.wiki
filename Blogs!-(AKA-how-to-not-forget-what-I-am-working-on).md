@@ -1,3 +1,7 @@
+# 10/18/2016
+## Changed CANTalon to only have 1 PID Configuration
+This change is to avoid complications down the road.  If this is implemented, the `CANTalonIOService` would not be responsible for multiple configurations, but rather the `CANTalonProvider` would be.  Also fixed a bug that would cause the VS plugin to hang when opening a file.  This was due to incorrect use of the `async` keyword when it should not have been used.  This resulted in a call which was meant to be asynchronous actually being synchronous instead.
+
 # 10/17/2016
 ## Began work on RobotSideApp
 This started by creating a blank "SampleRobot" project using the WPILib visual studio plugin.  Added a basic `RobotViewModelBase`-derived class which does not automatically start the `IHierarchialAccessRoot` loop.  I also started making the `IOService` for the real robot and encountered some snags along the way.  This is only because I based the `IRobotIOService` on the view-model instead of looking back to the WPILib documentation.  Some values don't have `get` access and some values only have `set` access in a function which takes two values as an argument.  This abstraction is dealt with by the view-model.
