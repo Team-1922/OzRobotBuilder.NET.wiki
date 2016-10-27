@@ -1,3 +1,7 @@
+# 10/26/2016
+## Started Adding Data Types for Commands, Command Groups, Solenoids, and Double Solenoids
+This is a big process.  Commands are complex types and are treated specially in the robot side application.  The view model work being done on this is trivial right now.  It does not have any of the features required for executing the command and not all of the properties are implemented, however I need to stop for the night.  Note this is an update for a few days that were not accounted for and I forget exactly the problems I faced there.
+
 # 10/18/2016
 ## Changed CANTalon to only have 1 PID Configuration
 This change is to avoid complications down the road.  If this is implemented, the `CANTalonIOService` would not be responsible for multiple configurations, but rather the `CANTalonProvider` would be.  Also fixed a bug that would cause the VS plugin to hang when opening a file.  This was due to incorrect use of the `async` keyword when it should not have been used.  This resulted in a call which was meant to be asynchronous actually being synchronous instead.
